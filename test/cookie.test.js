@@ -803,6 +803,36 @@ test('serializeCookie does not require an options object', async (t) => {
   t.assert.strictEqual(fastify.serializeCookie('foo', 'bar'), 'foo=bar')
 })
 
+test('setCookie rounds a maxAge that is not an integer down', async (t) => {
+  t.plan(3)
+
+  const fastify = Fastify()
+  fastify.register(plugin)
+
+  fastify.get('/', (_req, reply) => {
+    reply
+      .setCookie('foo', 'foo', { maxAge: 10.5 })
+      .send({ hello: 'world' })
+  })
+
+  const res = await fastify.inject({ method: 'GET', url: '/' })
+
+  t.assert.strictEqual(res.statusCode, 200)
+  t.assert.strictEqual(res.cookies.length, 1)
+  t.assert.strictEqual(res.cookies[0].maxAge, 10)
+})
+
+test('serializeCookie rounds a maxAge that is not an integer down', async (t) => {
+  t.plan(1)
+
+  const fastify = Fastify()
+  fastify.register(plugin)
+
+  await new Promise(resolve => fastify.ready(resolve))
+
+  t.assert.strictEqual(fastify.serializeCookie('foo', 'bar', { maxAge: 10.5 }), 'foo=bar; Max-Age=10')
+})
+
 test('parse cookie manually using decorator', async (t) => {
   t.plan(2)
 
