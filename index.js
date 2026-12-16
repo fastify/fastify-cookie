@@ -14,6 +14,10 @@ async function dynamicLoadCookie () {
 
 function serialize (name, value, options) {
   const { encode, ...cookieAttributes } = options || {}
+  // cookie@1 and later throw on a maxAge that is not an integer, so round it down as documented
+  if (typeof cookieAttributes.maxAge === 'number') {
+    cookieAttributes.maxAge = Math.floor(cookieAttributes.maxAge)
+  }
   return cookieModule.stringifySetCookie(Object.assign({ name, value }, cookieAttributes), { encode })
 }
 
