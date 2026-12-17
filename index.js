@@ -220,7 +220,7 @@ function getHook (hook = 'onRequest') {
 }
 
 const fastifyCookie = fp(plugin, {
-  fastify: '5.x',
+  fastify: '6.x',
   name: '@fastify/cookie'
 })
 
