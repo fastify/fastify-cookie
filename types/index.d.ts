@@ -143,7 +143,7 @@ declare namespace fastifyCookie {
     decode?: (encodedURIComponent: string) => string;
   }
 
-  type HookType = 'onRequest' | 'preParsing' | 'preValidation' | 'preHandler' | 'preSerialization'
+  type HookType = 'onRequest' | 'preParsing' | 'preValidation' | 'preHandler'
 
   export type Sign = (value: string, secret: string | Buffer, algorithm?: string) => string
   export type Unsign = (input: string, secret: string | Buffer, algorithm?: string) => UnsignResult
