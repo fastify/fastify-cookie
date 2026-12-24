@@ -1,6 +1,6 @@
 {
   "name": "@fastify/cookie",
-  "version": "11.1.6",
+  "version": "12.0.0-rc.0",
   "description": "Plugin for fastify to add support for cookies",
   "main": "index.js",
   "type": "commonjs",
