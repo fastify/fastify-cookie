@@ -202,6 +202,13 @@ appWithParseOptions.register(cookie, {
   secret: 'testsecret',
   parseOptions
 })
+
+appWithParseOptions.register(cookie, {
+  parseOptions: { path: '/', decode: (value: string) => value }
+})
+expect(appWithParseOptions.register).type.not.toBeCallableWith(cookie, {
+  parseOptions: { decode: true }
+})
 appWithParseOptions.after(() => {
   server.get('/', (request, reply) => {
     const unsigned = reply.unsignCookie(request.cookies.test!)
