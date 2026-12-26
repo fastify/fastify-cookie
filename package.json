@@ -10,7 +10,7 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "test": "npm run test:unit && npm run test:typescript",
-    "test:typescript": "tstyche",
+    "test:typescript": "tstyche --target \">=6.0 <8.0\"",
     "test:unit": "c8 --100 node --test",
     "test:unit:verbose": "npm run test:unit -- -Rspec"
   },
@@ -65,7 +65,7 @@
     "fastify": "^6.0.0-alpha.6",
     "neostandard": "^0.13.0",
     "sinon": "^22.0.0",
-    "tstyche": "^7.0.0"
+    "tstyche": "^8.0.0"
   },
   "dependencies": {
     "cookie": "^2.0.0",
