@@ -178,7 +178,7 @@ declare namespace fastifyCookie {
     secret?: string | string[] | Buffer | Buffer[] | Signer | SignerBase;
     algorithm?: string;
     hook?: HookType | false;
-    parseOptions?: CookieSerializeOptions;
+    parseOptions?: CookieSerializeOptions & ParseOptions;
   }
 
   export { fastifyCookie as default }
