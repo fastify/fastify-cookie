@@ -1029,6 +1029,18 @@ test('result in an error if hook-option is set to an invalid value', async (t) =
   )
 })
 
+test('result in an error if secret-option is empty', async (t) => {
+  t.plan(2)
+
+  for (const secret of ['', []]) {
+    const fastify = Fastify()
+    await t.assert.rejects(
+      async () => fastify.register(plugin, { secret }),
+      new TypeError('Secret key must not be empty.')
+    )
+  }
+})
+
 test('correct working plugin if hook-option to preParsing', async (t) => {
   t.plan(4)
 
