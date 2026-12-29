@@ -29,6 +29,18 @@ describe('default', () => {
     t.assert.throws(() => sign(undefined), err => err.message === 'Secret key must be a string or Buffer.')
   })
 
+  test('empty secrets are rejected', (t) => {
+    t.plan(6)
+
+    const isEmptySecretError = err => err.message === 'Secret key must not be empty.'
+    t.assert.throws(() => Signer(''), isEmptySecretError)
+    t.assert.throws(() => Signer([]), isEmptySecretError)
+    t.assert.throws(() => Signer(['valid-secret', '']), isEmptySecretError)
+    t.assert.throws(() => Signer(Buffer.alloc(0)), isEmptySecretError)
+    t.assert.throws(() => sign('some-value', ''), isEmptySecretError)
+    t.assert.throws(() => unsign('some-value.signature', []), isEmptySecretError)
+  })
+
   test('signer.unsign', (t) => {
     t.plan(7)
 

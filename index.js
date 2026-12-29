@@ -146,11 +146,16 @@ async function plugin (fastify, options) {
     )
   }
   const isSigner =
-    !secret ||
-    (typeof secret.sign === 'function' && typeof secret.unsign === 'function')
-  const signer = isSigner
-    ? secret
-    : new Signer(secret, options.algorithm || 'sha256')
+    secret !== undefined &&
+    secret !== null &&
+    typeof secret.sign === 'function' &&
+    typeof secret.unsign === 'function'
+  const signer =
+    secret === undefined
+      ? undefined
+      : isSigner
+        ? secret
+        : new Signer(secret, options.algorithm || 'sha256')
 
   fastify.decorate('serializeCookie', serialize)
   fastify.decorate('parseCookie', parseCookie)

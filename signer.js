@@ -24,10 +24,16 @@ function Signer (secrets, algorithm = 'sha256') {
 }
 
 function validateSecrets (secrets) {
+  if (secrets.length === 0) {
+    throw new TypeError('Secret key must not be empty.')
+  }
   for (let i = 0; i < secrets.length; ++i) {
     const secret = secrets[i]
     if (typeof secret !== 'string' && Buffer.isBuffer(secret) === false) {
       throw new TypeError('Secret key must be a string or Buffer.')
+    }
+    if (secret.length === 0) {
+      throw new TypeError('Secret key must not be empty.')
     }
   }
 }
